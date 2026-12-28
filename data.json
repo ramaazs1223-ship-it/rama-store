@@ -1,0 +1,381 @@
+{
+ "simple": [
+  {
+   "name": "Face Cream",
+   "cat": "Skincare",
+   "short": "A rich daily moisturizer that firms and softens skin.",
+   "desc": "A velvety cream that locks in moisture all day and leaves skin smooth, soft and plump. Use morning and night after your serum.",
+   "featured": true,
+   "images": [
+    "01-face-cream",
+    "01-face-cream-2"
+   ],
+   "price": 38,
+   "sale": "",
+   "stock": 40
+  },
+  {
+   "name": "Eye Cream",
+   "cat": "Skincare",
+   "short": "A peptide eye cream that smooths and brightens.",
+   "desc": "A lightweight cream with plumping peptides that targets fine lines and puffiness around the eyes. Tap in gently with your ring finger.",
+   "featured": false,
+   "images": [
+    "02-eye-cream"
+   ],
+   "price": 32,
+   "sale": "",
+   "stock": 30
+  },
+  {
+   "name": "Foaming Cleanser",
+   "cat": "Skincare",
+   "short": "A gentle foaming cleanser for a fresh, clean finish.",
+   "desc": "Lifts away dirt, oil and makeup without stripping the skin. Massage onto damp skin, then rinse with warm water.",
+   "featured": false,
+   "images": [
+    "03-foaming-cleanser"
+   ],
+   "price": 22,
+   "sale": "",
+   "stock": 50
+  },
+  {
+   "name": "Vitamin C8 Serum",
+   "cat": "Skincare",
+   "short": "A brightening vitamin C serum for a radiant glow.",
+   "desc": "A stable vitamin C serum that evens out skin tone and helps fade dark spots over time. Apply 3\u20134 drops every morning before moisturizer.",
+   "featured": false,
+   "images": [
+    "04-vitamin-c8-serum"
+   ],
+   "price": 36,
+   "sale": 29,
+   "stock": 35
+  },
+  {
+   "name": "Oil Drops Vita-C Glow",
+   "cat": "Skincare",
+   "short": "A lightweight face oil for an instant glow.",
+   "desc": "Nourishing oil drops with vitamin C that add radiance without feeling greasy. Mix one drop into your moisturizer or apply on its own.",
+   "featured": false,
+   "images": [
+    "05-oil-drops-vita-c"
+   ],
+   "price": 30,
+   "sale": "",
+   "stock": 35
+  },
+  {
+   "name": "Hyaluronic Acid Serum",
+   "cat": "Skincare",
+   "short": "A plumping serum for deep hydration.",
+   "desc": "Hyaluronic acid draws moisture into the skin for a dewy, bouncy look. Apply to damp skin morning and night.",
+   "featured": false,
+   "images": [
+    "06-hyaluronic-acid-serum"
+   ],
+   "price": 30,
+   "sale": "",
+   "stock": 45
+  },
+  {
+   "name": "Night Oil",
+   "cat": "Skincare",
+   "short": "A restoring overnight treatment oil.",
+   "desc": "A rich blend of oils that repairs and softens skin while you sleep. Press 2\u20133 drops onto clean skin before bed.",
+   "featured": false,
+   "images": [
+    "07-night-oil"
+   ],
+   "price": 34,
+   "sale": "",
+   "stock": 25
+  },
+  {
+   "name": "Resurfacing Mask",
+   "cat": "Skincare",
+   "short": "A pumpkin enzyme + AHA mask for smoother skin.",
+   "desc": "Gently removes dull, dead skin to reveal a brighter, smoother texture. Apply a thin layer, leave on for 10 minutes, then rinse. Use 1\u20132 times a week.",
+   "featured": false,
+   "images": [
+    "08-resurfacing-mask",
+    "08-resurfacing-mask-2"
+   ],
+   "price": 28,
+   "sale": "",
+   "stock": 30
+  },
+  {
+   "name": "Exfoliator",
+   "cat": "Skincare",
+   "short": "A soft resurfacing scrub for silky skin.",
+   "desc": "Fine exfoliating particles polish away rough patches and help unclog pores. Massage onto damp skin in small circles, then rinse.",
+   "featured": true,
+   "images": [
+    "09-exfoliator",
+    "09-exfoliator-2",
+    "09-exfoliator-3",
+    "09-exfoliator-4"
+   ],
+   "price": 26,
+   "sale": "",
+   "stock": 40
+  },
+  {
+   "name": "Classic Mattes Eyeshadow Palette",
+   "cat": "Makeup",
+   "short": "12 matte neutral shades for every look.",
+   "desc": "Twelve rich matte shades, from soft cream to deep espresso, with a built-in mirror. Easy to blend and long-wearing.",
+   "featured": true,
+   "images": [
+    "10-eyeshadow-palette",
+    "10-eyeshadow-palette-2",
+    "10-eyeshadow-palette-3"
+   ],
+   "price": 42,
+   "sale": "",
+   "stock": 20
+  },
+  {
+   "name": "Makeup Brush",
+   "cat": "Sets & Tools",
+   "short": "A soft brush for powder, blush and highlighter.",
+   "desc": "Ultra-soft synthetic bristles pick up just the right amount of product and blend it smoothly. Easy to clean.",
+   "featured": false,
+   "images": [
+    "11-makeup-brush"
+   ],
+   "price": 18,
+   "sale": "",
+   "stock": 60
+  },
+  {
+   "name": "Matte Liquid Lipstick",
+   "cat": "Makeup",
+   "short": "A long-wearing matte lip color.",
+   "desc": "A creamy liquid formula that dries to a comfortable matte finish and lasts all day without drying your lips.",
+   "featured": false,
+   "images": [
+    "12-matte-liquid-lipstick",
+    "12-matte-liquid-lipstick-2"
+   ],
+   "price": 20,
+   "sale": "",
+   "stock": 50
+  }
+ ],
+ "grouped": [
+  {
+   "name": "Mini Face Duo",
+   "cat": "Sets & Tools",
+   "short": "Face Cream + Resurfacing Mask in one set.",
+   "desc": "Your two skincare essentials together: hydrate every day with the Face Cream and refresh once a week with the Resurfacing Mask.",
+   "featured": false,
+   "images": [
+    "01-mini-face-duo"
+   ],
+   "children": [
+    "Face Cream",
+    "Resurfacing Mask"
+   ]
+  },
+  {
+   "name": "Glow Trio",
+   "cat": "Sets & Tools",
+   "short": "Cream, oil and serum for a full glow routine.",
+   "desc": "Everything for glowing skin: Hyaluronic Acid Serum to hydrate, Oil Drops to brighten, and Face Cream to seal it all in.",
+   "featured": false,
+   "images": [
+    "02-glow-trio"
+   ],
+   "children": [
+    "Face Cream",
+    "Oil Drops Vita-C Glow",
+    "Hyaluronic Acid Serum"
+   ]
+  },
+  {
+   "name": "Serum Collection",
+   "cat": "Sets & Tools",
+   "short": "Three serums for day and night care.",
+   "desc": "Hydrate by day with Hyaluronic Acid Serum, glow with Oil Drops, and repair overnight with Night Oil.",
+   "featured": false,
+   "images": [
+    "03-serum-collection"
+   ],
+   "children": [
+    "Hyaluronic Acid Serum",
+    "Night Oil",
+    "Oil Drops Vita-C Glow"
+   ]
+  },
+  {
+   "name": "Mask & Brush Duo",
+   "cat": "Sets & Tools",
+   "short": "A mask and the brush to apply it.",
+   "desc": "The Resurfacing Mask paired with our soft brush for an easy weekly ritual.",
+   "featured": false,
+   "images": [
+    "04-optional-mask-brush-duo"
+   ],
+   "children": [
+    "Resurfacing Mask",
+    "Makeup Brush"
+   ]
+  }
+ ],
+ "variable": [
+  {
+   "name": "Lipstick",
+   "cat": "Makeup",
+   "short": "A creamy satin lipstick in wearable shades.",
+   "desc": "A smooth, creamy lipstick that glides on in one swipe and gives rich color with a soft satin finish.",
+   "featured": false,
+   "images": [
+    "01-lipstick"
+   ],
+   "vars": [
+    {
+     "value": "Nude",
+     "price": 22,
+     "sale": "",
+     "stock": 25,
+     "image": "01-lipstick-shade-nude"
+    },
+    {
+     "value": "Rose",
+     "price": 22,
+     "sale": "",
+     "stock": 20,
+     "image": "01-lipstick-shade-rose"
+    }
+   ]
+  },
+  {
+   "name": "Lip Gloss",
+   "cat": "Makeup",
+   "short": "A non-sticky gloss with a glassy shine.",
+   "desc": "A cushiony gloss that adds high shine and a hint of color without feeling sticky. Wear it alone or over lipstick.",
+   "featured": false,
+   "images": [
+    "02-lip-gloss"
+   ],
+   "vars": [
+    {
+     "value": "Nude 01",
+     "price": 18,
+     "sale": "",
+     "stock": 30,
+     "image": "02-lip-gloss"
+    },
+    {
+     "value": "Nude 03",
+     "price": 18,
+     "sale": "",
+     "stock": 30,
+     "image": "02-lip-gloss-swatches-nude-01-10"
+    },
+    {
+     "value": "Nude 06",
+     "price": 18,
+     "sale": "",
+     "stock": 25,
+     "image": "02-lip-gloss-lineup"
+    }
+   ]
+  },
+  {
+   "name": "Lip Liner",
+   "cat": "Makeup",
+   "short": "A creamy liner that shapes and defines lips.",
+   "desc": "A soft, smooth pencil that outlines and fills lips and keeps lipstick in place for hours.",
+   "featured": false,
+   "images": [
+    "03-lip-liner"
+   ],
+   "vars": [
+    {
+     "value": "Toffee",
+     "price": 14,
+     "sale": "",
+     "stock": 40,
+     "image": "03-lip-liner"
+    },
+    {
+     "value": "Rose",
+     "price": 14,
+     "sale": "",
+     "stock": 35,
+     "image": "03-lip-liner-mini-set"
+    },
+    {
+     "value": "Cocoa",
+     "price": 14,
+     "sale": "",
+     "stock": 30,
+     "image": "03-lip-liner-2"
+    }
+   ]
+  },
+  {
+   "name": "Eye Pencil",
+   "cat": "Makeup",
+   "short": "A smooth pencil for defining the eyes.",
+   "desc": "A blendable pencil that glides along the lash line for soft or sharp definition. Smudge it for a smoky look.",
+   "featured": false,
+   "images": [
+    "04-eye-pencil"
+   ],
+   "vars": [
+    {
+     "value": "Brown",
+     "price": 14,
+     "sale": "",
+     "stock": 40,
+     "image": "04-eye-pencil"
+    },
+    {
+     "value": "Espresso",
+     "price": 14,
+     "sale": "",
+     "stock": 35,
+     "image": "04-eye-pencil-2"
+    }
+   ]
+  },
+  {
+   "name": "Highlighter",
+   "cat": "Makeup",
+   "short": "A silky powder highlighter for a lit-from-within glow.",
+   "desc": "A finely milled powder that melts into the skin for a natural, luminous glow. Apply to cheekbones, brow bone and the tip of the nose.",
+   "featured": false,
+   "images": [
+    "05-highlighter-honey-glow"
+   ],
+   "vars": [
+    {
+     "value": "Honey Glow",
+     "price": 26,
+     "sale": "",
+     "stock": 30,
+     "image": "05-highlighter-honey-glow"
+    },
+    {
+     "value": "Champagne",
+     "price": 26,
+     "sale": "",
+     "stock": 25,
+     "image": "05-highlighter-champagne"
+    },
+    {
+     "value": "Gold",
+     "price": 26,
+     "sale": "",
+     "stock": 20,
+     "image": "05-highlighter-gold"
+    }
+   ]
+  }
+ ]
+}

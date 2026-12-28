@@ -1,0 +1,454 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/",
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "login",
+   "username": "admin"
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/mu-plugins"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/mu-plugins/sqlite-locks.php",
+   "data": "<?php\n/* Playground uses SQLite, which has no MySQL locks: the wishlist plugin needs them. */\nadd_filter('query',function($q){\n  if(preg_match('/^\\s*SELECT\\s+(GET_LOCK|RELEASE_LOCK|IS_USED_LOCK)\\s*\\(/i',$q)) return 'SELECT 1';\n  return preg_replace(\"/IS_USED_LOCK\\s*\\(\\s*'[^']*'\\s*\\)\\s*=\\s*CONNECTION_ID\\(\\)/i\",'1=1',$q);\n});\n"
+  },
+  {
+   "step": "installTheme",
+   "themeData": {
+    "resource": "wordpress.org/themes",
+    "slug": "storefront"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "woocommerce"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "elementor"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "header-footer-elementor"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "essential-addons-for-elementor-lite"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "wordpress-seo"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "ti-woocommerce-wishlist"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "forminator"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/rt"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-face-cream-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-face-cream-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-face-cream.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-face-cream.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-lipstick-shade-nude.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-lipstick-shade-nude.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-lipstick-shade-rose.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-lipstick-shade-rose.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-lipstick.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-lipstick.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/01-mini-face-duo.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/01-mini-face-duo.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/02-eye-cream.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/02-eye-cream.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/02-glow-trio.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/02-glow-trio.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/02-lip-gloss-lineup.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/02-lip-gloss-lineup.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/02-lip-gloss-swatches-nude-01-10.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/02-lip-gloss-swatches-nude-01-10.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/02-lip-gloss.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/02-lip-gloss.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/03-foaming-cleanser.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/03-foaming-cleanser.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/03-lip-liner-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/03-lip-liner-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/03-lip-liner-mini-set.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/03-lip-liner-mini-set.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/03-lip-liner.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/03-lip-liner.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/03-serum-collection.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/03-serum-collection.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/04-eye-pencil-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/04-eye-pencil-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/04-eye-pencil.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/04-eye-pencil.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/04-optional-mask-brush-duo.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/04-optional-mask-brush-duo.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/04-vitamin-c8-serum.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/04-vitamin-c8-serum.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/05-highlighter-champagne.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/05-highlighter-champagne.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/05-highlighter-gold.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/05-highlighter-gold.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/05-highlighter-honey-glow.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/05-highlighter-honey-glow.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/05-oil-drops-vita-c.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/05-oil-drops-vita-c.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/06-hyaluronic-acid-serum.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/06-hyaluronic-acid-serum.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/07-night-oil.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/07-night-oil.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/08-resurfacing-mask-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/08-resurfacing-mask-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/08-resurfacing-mask.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/08-resurfacing-mask.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/09-exfoliator-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/09-exfoliator-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/09-exfoliator-3.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/09-exfoliator-3.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/09-exfoliator-4.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/09-exfoliator-4.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/09-exfoliator.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/09-exfoliator.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/10-eyeshadow-palette-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/10-eyeshadow-palette-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/10-eyeshadow-palette-3.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/10-eyeshadow-palette-3.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/10-eyeshadow-palette.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/10-eyeshadow-palette.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/11-makeup-brush.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/11-makeup-brush.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/12-matte-liquid-lipstick-2.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/12-matte-liquid-lipstick-2.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/12-matte-liquid-lipstick.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/12-matte-liquid-lipstick.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/data.json",
+   "data": {
+    "resource": "bundled",
+    "path": "/data.json"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/extra-makeup-collection-banner.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/extra-makeup-collection-banner.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/hero.jpg",
+   "data": {
+    "resource": "bundled",
+    "path": "/hero.jpg"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/logo.png",
+   "data": {
+    "resource": "bundled",
+    "path": "/logo.png"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/rt/setup.php",
+   "data": {
+    "resource": "bundled",
+    "path": "/setup.php"
+   }
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/rt/setup.php';"
+  }
+ ]
+}
