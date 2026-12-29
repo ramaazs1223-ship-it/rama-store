@@ -168,20 +168,23 @@ $hero=rt_img('hero');
 $cats=[]; foreach([['Skincare','01-face-cream'],['Makeup','01-lipstick'],['Sets & Tools','02-glow-trio']] as $c){
   $url=get_term_link(rt_cat($c[0]),'product_cat'); $cats[]=[rt_pic($c[1],$url),rt_btn($c[0],$url)];
 }
+$heroid=rt_img('hero');
+$steps=[]; foreach([['1 · Cleanse','03-foaming-cleanser','Foaming Cleanser'],['2 · Treat','04-vitamin-c8-serum','Vitamin C8 Serum'],['3 · Moisturise','01-face-cream','Face Cream']] as $t){
+  $url=get_permalink($map[$t[2]]); $steps[]=[rt_pic($t[1],$url),rt_head($t[0],'#2E2824','h3'),rt_btn($t[2],$url)];
+}
 rt_save($home,[
-  rt_box([rt_head('Your skin, softly yours','#F4F1ED','h1'),rt_para('Quiet luxury for your daily ritual.','#F4F1ED'),rt_btn('Shop now',$shop)],
-    ['min_height'=>['unit'=>'vh','size'=>80],'flex_justify_content'=>'center','background_background'=>'classic',
-     'background_image'=>['id'=>$hero,'url'=>wp_get_attachment_url($hero)],'background_position'=>'center center','background_size'=>'cover',
-     'background_overlay_background'=>'classic','background_overlay_color'=>'#1F1A16','background_overlay_opacity'=>['unit'=>'px','size'=>0.4]]),
-  rt_section([rt_head('Begin your ritual'),rt_row($cats,31)]),
-  rt_section([rt_head('Most loved'),rt_w('shortcode',['shortcode'=>'[featured_products limit="3" columns="3"]'])],'#E4DED7'),
-  rt_section([rt_row([[rt_pic('08-resurfacing-mask')],[rt_head('Slow down'),rt_para('The day is loud. Your mirror does not have to be. A few quiet minutes, soft textures and shades that look like you.'),rt_btn('Our story',get_permalink($about))]],45)]),
+  rt_box([rt_row([[rt_head('Your skin, softly yours','#2E2824','h1'),rt_para('Quiet luxury for your daily ritual.'),rt_btn('Shop now',$shop)],[rt_pic('hero',$shop)]],48)],
+    ['background_background'=>'classic','background_color'=>'#D9D0C6','padding'=>rt_pad(50,30),'min_height'=>['unit'=>'vh','size'=>70],'flex_justify_content'=>'center']),
+  rt_section([rt_head('Most loved'),rt_w('shortcode',['shortcode'=>'[featured_products limit="3" columns="3"]'])]),
+  rt_box([rt_row($cats,33)],['content_width'=>'full','padding'=>rt_pad(0,0)]),
+  rt_section([rt_head('Your ritual in three steps'),rt_row($steps,30)],'#F6F3EF'),
+  rt_section([rt_row([[rt_head('Slow down'),rt_para('The day is loud. Your mirror does not have to be. A few quiet minutes, soft textures and shades that look like you.'),rt_btn('Our story',get_permalink($about))],[rt_pic('08-resurfacing-mask')]],45)],'#D9D0C6'),
+  rt_section([rt_w('eael-cta-box',['eael_cta_title'=>'Ritual sets','eael_cta_content'=>'<p>Everything your glow needs, in one set.</p>','eael_cta_btn_text'=>'Discover the sets',
+    'eael_cta_btn_link'=>['url'=>get_term_link(rt_cat('Sets & Tools'),'product_cat')]])]),
   rt_section([rt_row([
     [rt_w('eael-info-box',['eael_infobox_img_type'=>'icon','eael_infobox_title'=>'Gentle formulas','eael_infobox_text'=>'Made for everyday care.'])],
     [rt_w('eael-info-box',['eael_infobox_img_type'=>'icon','eael_infobox_title'=>'Across Jordan','eael_infobox_text'=>'Delivery to every governorate.'])],
-    [rt_w('eael-info-box',['eael_infobox_img_type'=>'icon','eael_infobox_title'=>'Pay at the door','eael_infobox_text'=>'Cash on delivery.'])]],31)],'#E4DED7'),
-  rt_section([rt_w('eael-cta-box',['eael_cta_title'=>'Ritual sets','eael_cta_content'=>'<p>Everything your glow needs, in one set.</p>','eael_cta_btn_text'=>'Discover the sets',
-    'eael_cta_btn_link'=>['url'=>get_term_link(rt_cat('Sets & Tools'),'product_cat')]])]),
+    [rt_w('eael-info-box',['eael_infobox_img_type'=>'icon','eael_infobox_title'=>'Pay at the door','eael_infobox_text'=>'Cash on delivery.'])]],31)]),
 ]);
 rt_save($about,[rt_section([rt_head('The story','#2E2824','h1'),rt_pic('extra-makeup-collection-banner'),
   rt_para('Ramah Tamimi Beauty began with a simple wish: makeup and skincare that feel calm, warm and honest. This is a student project store.'),rt_btn('Shop now',$shop)])]);
@@ -199,7 +202,7 @@ foreach(['privacy'=>['Privacy Policy','We collect your name, address, phone and 
   $id=rt_page($x[0],$slug); rt_save($id,[rt_section([rt_head($x[0],'#2E2824','h1'),rt_para($x[1])])]);
   if($slug==='privacy') update_option('wp_page_for_privacy_policy',$id);
   if($slug==='terms') update_option('woocommerce_terms_page_id',$id);
-  $links[]='<a style="color:#F4F1ED" href="'.get_permalink($id).'">'.$x[0].'</a>';
+  $links[]='<a style="color:#2E2824" href="'.get_permalink($id).'">'.$x[0].'</a>';
 }
 } catch(\Throwable $e) { $errors[]='Section 7: '.$e->getMessage().' (line '.$e->getLine().')'; }
 
@@ -210,12 +213,16 @@ foreach([$home,wc_get_page_id('shop'),$about,$contact,$wish,wc_get_page_id('cart
   wp_update_nav_menu_item($menu,0,['menu-item-object-id'=>$pid,'menu-item-object'=>'page','menu-item-type'=>'post_type','menu-item-status'=>'publish']);
 }
 set_theme_mod('nav_menu_locations',['primary'=>$menu,'handheld'=>$menu]);
-foreach([['Header','type_header',[rt_box([rt_box([rt_pic('logo',home_url('/'))],['content_width'=>'full','width'=>['unit'=>'px','size'=>200]],true),
-  rt_box([rt_w('navigation-menu',['menu'=>'rama-menu','layout'=>'horizontal','dropdown'=>'tablet','color_menu_item'=>'#2E2824'])],['content_width'=>'full','width'=>['unit'=>'%','size'=>72],'width_mobile'=>['unit'=>'%','size'=>30]],true)],
-  ['flex_direction'=>'row','flex_align_items'=>'center','flex_justify_content'=>'space-between','background_background'=>'classic','background_color'=>'#F4F1ED','padding'=>rt_pad(10,24)])]],
- ['Footer','type_footer',[rt_box([rt_head('RAMAH TAMIMI','#F4F1ED','h3'),rt_para(implode(' · ',$links),'#F4F1ED'),rt_para('Student project store · '.$phone,'#C9BEB2'),
-  rt_w('button',['text'=>'WhatsApp','link'=>['url'=>$wa,'is_external'=>'on'],'background_color'=>'#2F6B4F','button_text_color'=>'#FFFFFF','_css_classes'=>'rt-wa'])],
-  ['background_background'=>'classic','background_color'=>'#2E2824','padding'=>rt_pad(40,20)])]]] as $h){
+$head=rt_box([rt_para('Delivery across Jordan · Cash on delivery','#2E2824'),
+  rt_box([rt_pic('logo',home_url('/'))],['content_width'=>'full','width'=>['unit'=>'px','size'=>220]],true),
+  rt_w('navigation-menu',['menu'=>'rama-menu','layout'=>'horizontal','navmenu_align'=>'center','dropdown'=>'tablet','color_menu_item'=>'#2E2824'])],
+  ['flex_direction'=>'column','flex_align_items'=>'center','background_background'=>'classic','background_color'=>'#F6F3EF','padding'=>rt_pad(8,20)]);
+$foot=rt_box([rt_row([
+  [rt_head('Ramah Tamimi','#2E2824','h3'),rt_para('Soft makeup and skincare from Amman.')],
+  [rt_head('Help','#2E2824','h3'),rt_para(implode('<br>',$links))],
+  [rt_head('Talk to us','#2E2824','h3'),rt_para($phone.'<br>'.$email),rt_w('button',['text'=>'WhatsApp','link'=>['url'=>$wa,'is_external'=>'on'],'align'=>'center','background_color'=>'#2F6B4F','button_text_color'=>'#FFFFFF','_css_classes'=>'rt-wa'])]],31),
+  rt_para('Student project store','#6E5C4C')],['background_background'=>'classic','background_color'=>'#D9D0C6','padding'=>rt_pad(50,20)]);
+foreach([['Header','type_header',[$head]],['Footer','type_footer',[$foot]]] as $h){
   $id=wp_insert_post(['post_type'=>'elementor-hf','post_status'=>'publish','post_title'=>$h[0]]);
   rt_save($id,$h[2]);
   update_post_meta($id,'_wp_page_template','elementor_canvas');
@@ -236,6 +243,7 @@ ul.products li.product:hover{transform:translateY(-6px);box-shadow:0 18px 34px r
 .price,.price ins .amount{color:#6E5C4C!important}
 .onsale{background:#2E2824!important;color:#F4F1ED!important;border:0!important}
 .storefront-breadcrumb{background:transparent!important}
+h1.elementor-heading-title{font-size:clamp(38px,6vw,64px)!important;line-height:1.1}
 .rt-wa{position:fixed!important;bottom:80px;left:18px;width:auto!important;z-index:999}
 .rt-wa .elementor-button{border-radius:40px!important;background-color:#2F6B4F!important}');
 set_theme_mod('storefront_background_color','#EDE9E4');
