@@ -139,8 +139,22 @@ WC_Install::create_pages();
 wp_update_post(['ID'=>wc_get_page_id('cart'),'post_content'=>'[woocommerce_cart]']);
 wp_update_post(['ID'=>wc_get_page_id('checkout'),'post_content'=>'[woocommerce_checkout]']);
 global $wpdb;
-if(!$wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}tinvwl_lists'") && class_exists('TInvWL_Activator')) TInvWL_Activator::activate();
-if(!$wpdb->get_var("SHOW TABLES LIKE '{$wpdb->prefix}tinvwl_lists'")) $errors[]='Wishlist tables were not created';
+$p=$wpdb->prefix.'tinvwl_';
+$sql=[
+"CREATE TABLE IF NOT EXISTS `{$p}lists` (`ID` bigint(20) NOT NULL AUTO_INCREMENT, `author` bigint(20) NOT NULL DEFAULT '0', `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `title` text NULL, `status` varchar(20) NOT NULL DEFAULT 'public', `type` varchar(20) NOT NULL DEFAULT 'list', `share_key` varchar(45) NOT NULL, PRIMARY KEY  (`ID`), KEY `author_type` (`author`,`type`), KEY `share_key` (`share_key`))",
+"CREATE TABLE IF NOT EXISTS `{$p}items` (`ID` bigint(20) NOT NULL AUTO_INCREMENT, `wishlist_id` bigint(20) NOT NULL DEFAULT '0', `product_id` bigint(20) NOT NULL DEFAULT '0', `variation_id` bigint(20) NOT NULL DEFAULT '0', `formdata` text NULL, `author` bigint(20) NOT NULL DEFAULT '0', `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `quantity` bigint(20) NOT NULL DEFAULT '1', `price` varchar(255) NOT NULL DEFAULT '0', `in_stock` tinyint(1) NOT NULL DEFAULT '1', PRIMARY KEY  (`ID`), KEY `unique_product` (`wishlist_id`,`product_id`,`variation_id`))",
+"CREATE TABLE IF NOT EXISTS `{$p}analytics` (`ID` varchar(32) NOT NULL, `wishlist_id` bigint(20) NOT NULL DEFAULT '0', `product_id` bigint(20) NOT NULL DEFAULT '0', `variation_id` bigint(20) NOT NULL DEFAULT '0', `visite_author` bigint(20) NOT NULL DEFAULT '0', `visite` bigint(20) NOT NULL DEFAULT '0', `click_author` bigint(20) NOT NULL DEFAULT '0', `click` bigint(20) NOT NULL DEFAULT '0', `cart` bigint(20) NOT NULL DEFAULT '0', `sell_of_wishlist` bigint(20) NOT NULL DEFAULT '0', `sell_as_gift` bigint(20) NOT NULL DEFAULT '0', PRIMARY KEY  (`ID`))"];
+foreach($sql as $q) $wpdb->query($q);
+if(!$wpdb->get_var("SHOW TABLES LIKE '{$p}items'")) $errors[]='Wishlist tables: '.$wpdb->last_error;
+else {
+  $v=defined('TINVWL_FVERSION')?TINVWL_FVERSION:'2.15.1';
+  update_option('tinvwl_db_ver',$v);
+  update_option('tinvwl_schema_revision_f','3:'.$v);
+  update_option('tinvwl_schema_revision_f_verified','3:'.$v);
+  update_option('tinvwl_utf8mb4_schema_f','1');
+  delete_option('tinvwl_schema_revision_f_error'); delete_option('tinvwl_schema_revision_f_lock_error');
+  if(class_exists('TInvWL_Activator')) TInvWL_Activator::load_data();
+}
 $wish=rt_page('Wishlist','wishlist','[ti_wishlistsview]');
 update_option('tinvwl-page',array_merge((array)get_option('tinvwl-page',[]),['wishlist'=>$wish]));
 update_option('tinvwl-add_to_wishlist',array_merge((array)get_option('tinvwl-add_to_wishlist',[]),['position'=>'after']));

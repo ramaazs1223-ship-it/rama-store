@@ -16,7 +16,7 @@
   {
    "step": "writeFile",
    "path": "/wordpress/wp-content/mu-plugins/sqlite-locks.php",
-   "data": "<?php\n/* Playground uses SQLite, which has no MySQL locks: the wishlist plugin needs them. */\nadd_filter('query',function($q){\n  if(preg_match('/^\\s*SELECT\\s+(GET_LOCK|RELEASE_LOCK|IS_USED_LOCK)\\s*\\(/i',$q)) return 'SELECT 1';\n  return preg_replace(\"/IS_USED_LOCK\\s*\\(\\s*'[^']*'\\s*\\)\\s*=\\s*CONNECTION_ID\\(\\)/i\",'1=1',$q);\n});\n"
+   "data": "<?php\n/* Playground uses SQLite, which has no MySQL locks: the wishlist plugin needs them. */\nadd_filter('query',function($q){\n  if(preg_match('/^\\s*SELECT\\s+(GET_LOCK|RELEASE_LOCK|IS_USED_LOCK)\\s*\\(/i',$q)) return 'SELECT 1';\n  $q=preg_replace('/\\s+FOR UPDATE\\s*$/i','',$q);\n  return preg_replace(\"/IS_USED_LOCK\\s*\\(\\s*'[^']*'\\s*\\)\\s*=\\s*CONNECTION_ID\\(\\)/i\",'1=1',$q);\n});\n"
   },
   {
    "step": "installTheme",
